@@ -1,0 +1,19 @@
+{
+  "name": "tiraipay",
+  "version": "0.1.0",
+  "description": "TiraiPay \u2014 privacy made easy for Indonesia on BNB Chain (AnomaPay track, BNB Privacy Hackathon)",
+  "main": "index.js",
+  "scripts": {
+    "build:sdk": "esbuild src/sdk-entry.js --bundle --format=iife --platform=browser --inject:src/shim.js --outfile=assets/sdk.bundle.js",
+    "test:sdk": "node test-sdk.mjs",
+    "serve": "npx serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1",
+    "buffer": "^6.0.3"
+  },
+  "private": true
+}

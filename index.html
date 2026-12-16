@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiraiPay — Pembayaran Privat di BNB Chain, Semudah Chat</title>
+<meta name="description" content="TiraiPay membuat privasi on-chain mudah dipahami: demo interaktif alur shielded AnomaPay di BNB Chain untuk pengguna Indonesia.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--card2:#1a2342;--text:#eef1ff;--muted:#a7b0d4;--accent:#f0b90b;--accent2:#7c5cff;--ok:#2ecc71;--bad:#ff6b6b;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#2a1e5c 0,var(--bg) 55%);color:var(--text);line-height:1.6}
+.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.logo{font-weight:800;font-size:22px}.logo span{color:var(--accent)}
+.badge{background:#2a2340;border:1px solid #4a3f7a;color:#d8ccff;padding:4px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(30px,5.5vw,52px);line-height:1.12;margin:36px 0 14px}
+h1 .hl{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;max-width:680px}
+.cta{display:inline-block;background:var(--accent);color:#111;font-weight:700;padding:13px 24px;border-radius:12px;text-decoration:none;margin:18px 10px 0 0}
+.cta.ghost{background:transparent;color:var(--text);border:1px solid #3a4670}
+section{margin-top:56px}h2{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #232c52;border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);margin:0}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent2);align-items:center;justify-content:center;font-weight:800;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #232c52;vertical-align:top}
+th{background:var(--card2)}td:first-child{color:var(--muted);width:34%}
+.yes{color:var(--bad);font-weight:600}.no{color:var(--ok);font-weight:600}
+.sim{background:var(--card);border:1px solid #232c52;border-radius:var(--radius);padding:22px}
+.sim .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}
+input,select{background:#0d1330;color:var(--text);border:1px solid #323c6e;border-radius:10px;padding:11px 13px;font-size:15px}
+button{background:var(--accent);color:#111;font-weight:700;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:15px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--text);border:1px solid #3a4670}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.step{flex:1;min-width:130px;text-align:center;padding:10px 6px;border-radius:10px;background:#0d1330;color:var(--muted);font-size:13px;border:1px solid #232c52}
+.step.active{background:var(--accent2);color:#fff;font-weight:700}
+.step.done{background:#14301f;color:var(--ok)}
+.log{background:#080c1a;border:1px solid #1c2447;border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;min-height:150px;white-space:pre-wrap;word-break:break-word}
+.log .pub{color:#ffb3b3}.log .hid{color:#9df0bd}.log .sys{color:#8ea2e8}
+.addr{word-break:break-all;background:#080c1a;border:1px dashed #3a4670;border-radius:12px;padding:14px;font-family:ui-monospace,monospace;font-size:13px;margin-top:14px;display:none}
+.note{background:#2a2108;border:1px solid #6b5510;color:#ffe9a8;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:18px}
+footer{margin-top:64px;color:var(--muted);font-size:14px;border-top:1px solid #232c52;padding-top:20px}
+a{color:#9db4ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Tirai<span>Pay</span></div><div class="badge">BNB Privacy Hackathon · Track AnomaPay</div></header>
+
+<h1>Gaji masuk, semua orang bisa lihat. <span class="hl">Harusnya tidak.</span></h1>
+<p class="lead">Di BNB Chain, siapa pun bisa membuka explorer dan melihat saldo serta riwayat transfer wallet kamu — seperti rekening koran yang ditempel di papan pengumuman. TiraiPay menutup tirai itu memakai AnomaPay: terima dan kirim token secara privat, dengan bahasa dan alur yang dipahami pengguna Indonesia.</p>
+<a class="cta" href="#simulator">Coba Simulatornya</a>
+<a class="cta ghost" href="#cara">Cara Kerjanya</a>
+
+<section id="cara">
+<h2>Tiga langkah, selesai</h2>
+<p class="sub">Alur shielded AnomaPay, diterjemahkan ke bahasa sehari-hari.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Masukkan ke Tirai (Deposit / Mint)</h3><p>Token dari wallet BNB Chain kamu masuk ke kolam shielded AnomaPay. Di titik ini publik hanya melihat "ada yang deposit" — sesudahnya, jejakmu putus.</p></div>
+<div class="card"><div class="num">2</div><h3>Kirim Privat (Private Transfer)</h3><p>Kirim ke Pay Address penerima. Jumlah, pengirim, dan penerima tersembunyi di dalam bukti zero-knowledge. Yang tercatat publik hanya bahwa transfernya sah.</p></div>
+<div class="card"><div class="num">3</div><h3>Tarik Keluar (Withdraw / Burn)</h3><p>Penerima menarik token kembali ke wallet BNB Chain biasa kapan pun. Penarikan tidak bisa dikaitkan dengan deposit awalmu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Yang terlihat publik vs yang tersembunyi</h2>
+<p class="sub">Perbandingan jujur antara transfer BNB Chain biasa dan transfer lewat tirai.</p>
+<table>
+<tr><th>Hal</th><th>Transfer Biasa</th><th>Lewat TiraiPay (AnomaPay)</th></tr>
+<tr><td>Siapa mengirim</td><td class="yes">Terlihat semua orang</td><td class="no">Tersembunyi</td></tr>
+<tr><td>Siapa menerima</td><td class="yes">Terlihat semua orang</td><td class="no">Tersembunyi</td></tr>
+<tr><td>Jumlah transfer</td><td class="yes">Terlihat semua orang</td><td class="no">Tersembunyi</td></tr>
+<tr><td>Saldo wallet penerima</td><td class="yes">Bisa dicek siapa pun</td><td class="no">Tidak terhubung ke Pay Address</td></tr>
+<tr><td>Bukti transfer sah &amp; tidak dobel</td><td>Ya</td><td>Ya — dibuktikan zero-knowledge proof</td></tr>
+<tr><td>Deposit &amp; penarikan di tepi kolam</td><td>—</td><td>Terlihat sebagai peristiwa deposit/withdraw, tanpa kaitan satu sama lain</td></tr>
+</table>
+</section>
+
+<section id="simulator">
+<h2>Simulator langkah demi langkah</h2>
+<p class="sub">Jalankan sendiri alurnya. Bagian Pay Address di bawah memakai SDK resmi <code>@anomaorg/anoma-app-sdk</code> yang benar-benar berjalan di browser kamu; alur deposit→transfer→withdraw adalah simulasi edukasi (lihat catatan kejujuran di bawah).</p>
+<div class="sim">
+<div class="row">
+<div><label>Nama pengirim</label><input id="sender" value="Andro"></div>
+<div><label>Nama penerima</label><input id="receiver" value="Sari"></div>
+<div><label>Jumlah (USDT)</label><input id="amount" type="number" value="250" min="1"></div>
+<button id="run">Jalankan Simulasi</button>
+<button id="reset" class="ghost">Ulangi</button>
+</div>
+<div class="steps">
+<div class="step" id="s1">1 · Deposit (Mint)</div>
+<div class="step" id="s2">2 · Transfer Privat</div>
+<div class="step" id="s3">3 · Withdraw (Burn)</div>
+<div class="step" id="s4">Selesai</div>
+</div>
+<div class="log" id="log">Tekan "Jalankan Simulasi" untuk mulai.</div>
+</div>
+
+<div class="sim" style="margin-top:18px">
+<h3 style="margin-top:0">Buat Pay Address aslimu (SDK resmi, lokal di browser)</h3>
+<p style="color:var(--muted);margin-top:0">Tombol ini memanggil <code>createUserKeyring()</code> + <code>getPayAddressFromKeyring()</code> dari <code>@anomaorg/anoma-app-sdk</code> v2.0.1. Keyring dibuat lokal, tidak dikirim ke server mana pun, dan tidak disimpan. Pay Address adalah alamat yang kamu bagikan agar orang bisa mengirim privat kepadamu.</p>
+<button id="genaddr">Buat Pay Address</button>
+<div class="addr" id="addr"></div>
+</div>
+
+<div class="note"><strong>Catatan kejujuran:</strong> pembuatan keyring + Pay Address di atas asli memakai SDK Anoma. Namun deposit, transfer privat, dan withdraw sungguhan membutuhkan akses backend/indexer Anoma Pay (kredensial dari Heliax) yang belum kami miliki, jadi tiga langkah itu di halaman ini adalah <strong>simulasi edukasi</strong>, bukan transaksi on-chain. Tidak ada dana yang bergerak.</div>
+</section>
+
+<section>
+<h2>Untuk siapa?</h2>
+<div class="grid">
+<div class="card"><h3>Freelancer &amp; kreator</h3><p>Terima bayaran klien tanpa seluruh dunia tahu tarif dan total penghasilanmu.</p></div>
+<div class="card"><h3>UMKM &amp; merchant</h3><p>Terima pembayaran pelanggan tanpa pesaing bisa mengintip omzet harian dari explorer.</p></div>
+<div class="card"><h3>Penggajian tim</h3><p>Bayar gaji anggota tim tanpa membuka struktur gaji ke publik.</p></div>
+</div>
+</section>
+
+<footer>
+TiraiPay — entry BNB Privacy Hackathon, track AnomaPay. Dibangun dengan <a href="https://docs.anoma.net/getting-started">@anomaorg/anoma-app-sdk</a>. Privasi bukan untuk menyembunyikan kejahatan; privasi adalah hak dasar, sama seperti amplop untuk suratmu.
+</footer>
+</div>
+
+<script src="assets/sdk.bundle.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function setStep(n){[1,2,3,4].forEach(i=>{const e=$("s"+i);e.className="step"+(i<n?" done":i===n?" active":"")})}
+function line(txt,cls){const l=$("log");const d=document.createElement("div");if(cls)d.className=cls;d.textContent=txt;l.appendChild(d);l.scrollTop=l.scrollHeight}
+$("reset").onclick=()=>{$("log").textContent='Tekan "Jalankan Simulasi" untuk mulai.';setStep(0);$("run").disabled=false};
+$("run").onclick=async()=>{
+  $("run").disabled=true;$("log").textContent="";
+  const from=$("sender").value||"Pengirim",to=$("receiver").value||"Penerima",amt=$("amount").value||"0";
+  setStep(1);
+  line("[SIMULASI] Langkah 1 — Deposit (Mint)","sys");
+  line("Publik melihat: wallet "+from+" deposit ke kolam shielded AnomaPay di BNB Chain.","pub");
+  line("Publik TIDAK melihat: untuk siapa dana ini, dan akan ke mana sesudahnya.","hid");
+  await sleep(1600);setStep(2);
+  line("[SIMULASI] Langkah 2 — Transfer Privat","sys");
+  line(from+" mengirim "+amt+" USDT ke Pay Address "+to+".","sys");
+  line("Publik melihat: sebuah zero-knowledge proof yang sah tercatat.","pub");
+  line("Publik TIDAK melihat: pengirim, penerima, dan jumlah "+amt+" USDT.","hid");
+  await sleep(1600);setStep(3);
+  line("[SIMULASI] Langkah 3 — Withdraw (Burn)","sys");
+  line(to+" menarik dana ke wallet BNB Chain miliknya.","sys");
+  line("Publik melihat: ada penarikan dari kolam shielded.","pub");
+  line("Publik TIDAK bisa mengaitkan penarikan ini dengan deposit "+from+".","hid");
+  await sleep(1400);setStep(4);
+  line("Selesai. "+to+" menerima "+amt+" USDT, dan riwayatnya tidak bisa diintip dari explorer.","hid");
+  $("run").disabled=false;
+};
+$("genaddr").onclick=()=>{
+  const box=$("addr");box.style.display="block";
+  try{
+    const keyring=window.TiraiSDK.createUserKeyring();
+    const addr=window.TiraiSDK.getPayAddressFromKeyring(keyring);
+    const valid=window.TiraiSDK.isValidPayAddress(addr);
+    box.textContent="Pay Address kamu (asli, dibuat lokal dengan SDK Anoma):\n"+addr+"\n\nPanjang: "+addr.length+" karakter · Valid menurut SDK: "+(valid?"ya":"tidak")+"\nKeyring tidak disimpan dan tidak dikirim ke mana pun. Buat ulang kapan pun untuk alamat baru.";
+  }catch(e){box.textContent="Gagal memuat SDK: "+e.message}
+};
+</script>
+</body>
+</html>
