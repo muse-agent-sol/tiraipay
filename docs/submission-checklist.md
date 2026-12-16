@@ -25,9 +25,10 @@ HackQuest requires four links: codebase, app website, X post, video pitch.
       https://muse-agent-sol.github.io/tiraipay/ (200 terverifikasi).
 - [x] **Codebase publik** — https://github.com/muse-agent-sol/tiraipay
       (publik, push 16 Des 2026).
-- [ ] **Video pitch** — rekam sesuai naskah, upload (YouTube/X), ambil link.
-- [ ] **Postingan X** — pengguna posting dari HP memakai draf, sesudah URL
-      website final; ambil link postingannya.
+- [x] **Video pitch final** — 1m50dtk, closing card berisi URL website +
+      GitHub (file lokal tiraipay-pitch-final.mp4). Tinggal upload untuk link.
+- [x] **Postingan X** — terposting 16 Des 2026:
+      https://x.com/andro_coiner/status/2133102592117080470
 - [ ] Isi keempat link ke form HackQuest sebelum deadline.
 
 ## Optional strengthening
