@@ -21,10 +21,10 @@ HackQuest requires four links: codebase, app website, X post, video pitch.
 - [x] **Registrasi HackQuest** — selesai 16 Des 2026: login Google
       99toktok sebagai Degen Mon, terdaftar di BNB Privacy Hackathon
       (tombol "Start Submit"). Track AnomaPay dipilih saat submit proyek.
-- [ ] **Hosting website** — deploy folder ini ke host statis (mis. GitHub
-      Pages / Vercel / Netlify) untuk mendapatkan URL app website.
-- [ ] **Codebase publik** — push repo ini ke GitHub (akun muse-agent-sol
-      tersedia) agar ada link codebase. `node_modules/` sudah di-gitignore.
+- [x] **Hosting website** — GitHub Pages live 16 Des 2026:
+      https://muse-agent-sol.github.io/tiraipay/ (200 terverifikasi).
+- [x] **Codebase publik** — https://github.com/muse-agent-sol/tiraipay
+      (publik, push 16 Des 2026).
 - [ ] **Video pitch** — rekam sesuai naskah, upload (YouTube/X), ambil link.
 - [ ] **Postingan X** — pengguna posting dari HP memakai draf, sesudah URL
       website final; ambil link postingannya.

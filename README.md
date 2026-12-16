@@ -2,6 +2,8 @@
 
 **BNB Privacy Hackathon · AnomaPay track ("Onchain Privacy Made Easy")**
 
+**Live demo:** https://muse-agent-sol.github.io/tiraipay/
+
 *Tirai* is Indonesian for "curtain". TiraiPay pulls the curtain over on-chain
 payments for everyday Indonesian users — freelancers, creators, UMKM merchants,
 and small teams paying salaries — using AnomaPay's shielded transfers on BNB Chain.
