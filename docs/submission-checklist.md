@@ -29,7 +29,11 @@ HackQuest requires four links: codebase, app website, X post, video pitch.
       GitHub (file lokal tiraipay-pitch-final.mp4). Tinggal upload untuk link.
 - [x] **Postingan X** — terposting 16 Des 2026:
       https://x.com/andro_coiner/status/2133102592117080470
-- [ ] Isi keempat link ke form HackQuest sebelum deadline.
+- [x] **Submission HackQuest terkirim 16 Des 2026** — "Successfully Submit
+      Project", track AnomaPay, proyek
+      https://www.hackquest.io/projects/TiraiPay-8Ahosl (80, Meets Entry
+      Standard). Video: https://www.youtube.com/watch?v=ygs4xgb23OU.
+      Edit Submission masih tersedia sampai deadline 15 Jan 2027 23:59 UTC.
 
 ## Optional strengthening
 
